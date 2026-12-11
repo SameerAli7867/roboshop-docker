@@ -70,8 +70,8 @@ services:
     - rabbitmq
     - cart
     - user
-frontend:
-    image: joindevops/frontend:v1
+  frontend:
+    image: sameerali2026/frontend:v1
     container_name: frontend
     ports:
     - "80:80"
