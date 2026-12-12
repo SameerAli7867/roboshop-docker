@@ -3,17 +3,17 @@ networks:
     driver: bridge
     name: roboshop
     external: true
-# volumes:
-#   mongodb:
-#   redis:
-#   mysql:
-#   rabbitmq: # docker volume create rabbitmq
+volumes:
+  mongodb:
+  redis:
+  mysql:
+  rabbitmq: 
 services:
   mongodb:
     image: sameerali2026/mongodb:v1
     container_name: mongodb
-    # volumes:
-    # - mongodb:/data/db
+    volumes:
+    - mongodb:/data/db
   catalogue:
     image: sameerali2026/catalogue:v1
     container_name: catalogue
@@ -22,8 +22,8 @@ services:
   redis:
     image: redis:7.0
     container_name: redis
-    # volumes:
-    # - redis:/data
+    volumes:
+    - redis:/data
   user:
     image: sameerali2026/user:v1
     container_name: user
@@ -39,8 +39,8 @@ services:
   mysql:
     image: sameerali2026/mysql:v1
     container_name: mysql
-    # volumes:
-    # - mysql:/var/lib/mysql
+    volumes:
+    - mysql:/var/lib/mysql
   shipping:
     image: sameerali2026/shipping:v1
     container_name: shipping
@@ -53,8 +53,8 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
-    # volumes:
-    # - rabbitmq:/var/lib/rabbitmq
+    volumes:
+    - rabbitmq:/var/lib/rabbitmq
   payment:
     image: sameerali2026/payment:v1
     container_name: payment
